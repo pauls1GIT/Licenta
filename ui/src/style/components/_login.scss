@@ -1,0 +1,235 @@
+//
+// _login.scss  —  Full-screen auth page
+//
+@use '../tokens' as *;
+
+$login-font-display: "Playfair Display", Georgia, serif;
+$login-font-ui:      "DM Sans", sans-serif;
+
+//  Full-screen wrapper
+.auth-screen {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: $color-bg;
+  overflow: hidden;
+
+  // Decorative tiled background (Delft tile motif via CSS)
+  &__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+            radial-gradient(circle at 20% 35%, rgba($color-accent, 0.07) 0%, transparent 55%),
+            radial-gradient(circle at 80% 70%, rgba($color-accent, 0.05) 0%, transparent 50%);
+
+    // Subtle grid of tile lines
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+              linear-gradient(rgba($color-border, 0.35) 1px, transparent 1px),
+              linear-gradient(90deg, rgba($color-border, 0.35) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+  }
+}
+
+//  Card
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 36px 36px;
+  background: $color-surface;
+  border: 1.5px solid $color-border;
+  border-radius: 24px;
+  box-shadow:
+          0 4px 24px rgba($color-shadow, 0.08),
+          0 1px 4px  rgba($color-shadow, 0.04);
+
+  // Brand row
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  &__brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: $color-accent;
+    color: $color-surface;
+    font-family: $login-font-display;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    box-shadow: 0 2px 10px rgba($color-shadow, 0.2);
+  }
+
+  &__brand-name {
+    font-family: $login-font-display;
+    font-size: 17px;
+    font-weight: 700;
+    color: $color-text;
+    letter-spacing: -0.01em;
+  }
+
+  &__tagline {
+    margin: 0 0 28px;
+    font-family: $login-font-ui;
+    font-size: 13px;
+    color: $color-text-muted;
+    line-height: 1.5;
+  }
+
+  &__footer {
+    margin: 20px 0 0;
+    text-align: center;
+    font-family: $login-font-ui;
+    font-size: 12px;
+    color: $color-text-faint;
+  }
+
+  &__footer-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: $color-accent;
+    font-family: $login-font-ui;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity $transition;
+
+    &:hover { opacity: 0.75; }
+  }
+}
+
+//  Tab switcher
+.auth-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: $color-bg;
+  border: 1.5px solid $color-border;
+  border-radius: 12px;
+  margin-bottom: 24px;
+
+  &__tab {
+    flex: 1;
+    padding: 8px 0;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    font-family: $login-font-ui;
+    font-size: 12px;
+    font-weight: 600;
+    color: $color-text-muted;
+    cursor: pointer;
+    transition: background $transition, color $transition, box-shadow $transition;
+
+    &--active {
+      background: $color-surface;
+      color: $color-text;
+      box-shadow: 0 1px 6px rgba($color-shadow, 0.1);
+    }
+
+    &:not(&--active):hover {
+      color: $color-text;
+    }
+  }
+}
+
+//  Form
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__label {
+    font-family: $login-font-ui;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 10px 14px;
+    background: $color-bg;
+    border: 1.5px solid $color-border;
+    border-radius: 10px;
+    font-family: $login-font-ui;
+    font-size: 14px;
+    color: $color-text;
+    outline: none;
+    transition: border-color $transition, box-shadow $transition;
+
+    &::placeholder { color: $color-text-faint; }
+
+    &:focus {
+      border-color: $color-accent;
+      box-shadow: 0 0 0 3px rgba($color-accent, 0.12);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+
+  &__error {
+    padding: 10px 14px;
+    background: rgba(#c0392b, 0.07);
+    border: 1.5px solid rgba(#c0392b, 0.25);
+    border-radius: 10px;
+    font-family: $login-font-ui;
+    font-size: 12px;
+    color: #c0392b;
+    line-height: 1.4;
+  }
+
+  &__submit {
+    margin-top: 4px;
+    padding: 11px 0;
+    background: $color-accent;
+    border: none;
+    border-radius: 10px;
+    color: $color-surface;
+    font-family: $login-font-ui;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background $transition, box-shadow $transition, opacity $transition;
+    box-shadow: 0 2px 12px rgba($color-shadow, 0.18);
+
+    &:hover:not(:disabled) {
+      background: darken($color-accent, 7%);
+      box-shadow: 0 4px 20px rgba($color-shadow, 0.25);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}

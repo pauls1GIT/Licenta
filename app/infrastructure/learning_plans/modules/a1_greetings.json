@@ -1,0 +1,37 @@
+﻿{
+  "schema_version": 1,
+  "id": "a1_greetings",
+  "language": null,
+  "level": "A1",
+  "title": "Greetings & Introductions",
+  "subject": "Basic greetings, saying hello and goodbye, and introducing yourself",
+  "prerequisites": [],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language}. The current module focuses on basic greetings and introductions in {language}. The student should learn: (1) formal time-of-day greetings equivalent to 'Good morning / Good afternoon / Good evening'; (2) informal greetings equivalent to 'Hi', 'How are you?', 'What's up?'; (3) farewells equivalent to 'Goodbye', 'See you later', 'See you tomorrow'; (4) basic self-introduction: how to say your name, respond to nice-to-meet-you. Generate exercises that are simple, clear, and use only A1-level vocabulary in {language}. Use a mix of translation (English to {language}), fill-in-the-blank, and multiple choice.",
+  "revision_prompt": "The student has already completed this module on {language} greetings and is revisiting it for revision. They previously learned basic greetings, farewells, and introductions in {language}. Generate varied exercises that reinforce the same topics but avoid repeating exercises they have clearly mastered. Focus on any criteria the student found difficult (see progress summary). Include slightly more challenging variations, such as choosing the right greeting for a formal vs. informal context.",
+  "criteria": [
+    {
+      "id": "formal_greetings",
+      "description": "Correctly use formal time-of-day greetings in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    },
+    {
+      "id": "informal_greetings",
+      "description": "Correctly use informal greetings in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    },
+    {
+      "id": "farewells",
+      "description": "Correctly use farewell expressions in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    },
+    {
+      "id": "self_introduction",
+      "description": "Introduce oneself and respond to a greeting in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    }
+  ]
+}

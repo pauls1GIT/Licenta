@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "a1_articles_nouns",
+  "language": null,
+  "level": "A1",
+  "title": "Articles & Common Nouns",
+  "subject": "Definite and indefinite articles, and basic everyday nouns",
+  "prerequisites": ["a1_greetings"],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language} and has already learned basic greetings. The current module focuses on articles and common nouns in {language}. The student should learn: (1) the definite articles in {language} (equivalent to 'the') and how they vary by gender and number if applicable; (2) the indefinite articles (equivalent to 'a/an') in {language}; (3) a basic vocabulary of everyday nouns (house, book, water, table, friend, dog, cat, etc.) with their gender if applicable; (4) matching the correct article to a noun. If {language} does not use articles (such as Russian or Mandarin), focus instead on noun forms, classifiers, or other relevant features and adapt the exercises accordingly. Generate simple A1-level exercises: matching articles to nouns, translating short noun phrases, and identifying gender or noun class.",
+  "revision_prompt": "The student has already completed this module on articles and common nouns in {language} and is revisiting it for revision. They are familiar with the article system and basic vocabulary. Generate varied revision exercises that introduce a few new everyday nouns while reinforcing article use. Pay attention to any criteria the student struggled with (see progress summary). Include exercises that combine articles with nouns in short sentences.",
+  "criteria": [
+    {
+      "id": "definite_articles",
+      "description": "Use definite articles correctly with nouns in {language}, or the appropriate equivalent if articles do not exist in {language}",
+      "weight": 1.0
+    },
+    {
+      "id": "indefinite_articles",
+      "description": "Use indefinite articles correctly with nouns in {language}, or the appropriate equivalent",
+      "weight": 1.0
+    },
+    {
+      "id": "common_noun_vocabulary",
+      "description": "Recognize and produce at least 10 common everyday nouns in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 10
+    },
+    {
+      "id": "noun_gender_or_class",
+      "description": "Identify the gender or noun class of a given noun in {language} where applicable",
+      "weight": 0.8
+    }
+  ]
+}

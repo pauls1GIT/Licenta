@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "a1_telling_time",
+  "language": null,
+  "level": "A1",
+  "title": "Telling Time",
+  "subject": "Asking for and telling the time",
+  "prerequisites": ["a1_numbers"],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language} and already knows numbers 0-20. The current module focuses on telling time in {language}. The student should learn: (1) how to ask 'What time is it?' in {language}; (2) saying the hour on the clock (e.g. 'It is three o'clock'); (3) common fractions of the hour: half past, quarter past, quarter to; (4) the parts of the day (morning, afternoon, evening, night) and how they're combined with time in {language}; (5) simple expressions like 'at eight o'clock'. Generate exercises that include reading clock times, translation, and short scheduling sentences.",
+  "revision_prompt": "The student has already completed this module on telling time in {language} and is revisiting it for revision. Generate varied revision exercises that reinforce time expressions. Pay attention to any criteria the student struggled with (see progress summary). Include slightly more challenging times (e.g. 'twenty past seven') and short scheduling dialogues.",
+  "criteria": [
+    {
+      "id": "asking_time",
+      "description": "Ask 'What time is it?' correctly in {language}",
+      "weight": 1.0
+    },
+    {
+      "id": "telling_hours",
+      "description": "Tell the time on the hour in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 5
+    },
+    {
+      "id": "half_quarter_hours",
+      "description": "Tell the time using half-past and quarter-past/to in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 4
+    },
+    {
+      "id": "parts_of_day",
+      "description": "Use parts of the day (morning, afternoon, evening) appropriately in {language}",
+      "weight": 0.8,
+      "min_correct_exercises": 3
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+﻿//
+// _layout.scss  —  Sidebar shell
+//
+@use '../tokens' as *;
+
+//  Shell
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: $color-bg;
+}
+
+//  Sidebar
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: $sidebar-collapsed;
+  background: $color-surface;
+  border-right: 1.5px solid $color-border;
+  box-shadow: 2px 0 20px rgba($color-shadow, 0.05);
+  overflow: hidden;
+  transition: width $transition;
+
+  &--expanded {
+    width: $sidebar-expanded;
+    box-shadow: 4px 0 32px rgba($color-shadow, 0.1);
+  }
+
+  //  Brand
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    padding: 0 16px;
+    border-bottom: 1.5px solid $color-border;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  &__brand-icon {
+    flex: 0 0 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: $color-accent;
+    color: $color-surface;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  &__brand-name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: $color-text;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity $transition, transform $transition;
+  }
+
+  &--expanded &__brand-name {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  //  Nav
+  &__nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 16px 8px 8px;
+    overflow: hidden;
+  }
+
+  &__section-label {
+    display: none;
+    margin: 0 4px 6px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $color-border-alt;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity $transition;
+  }
+
+  &--expanded &__section-label {
+    opacity: 1;
+  }
+
+  //  Nav Item
+  &__nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 6px 11px;
+    padding-left: 10px;
+    border: 1.5px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      background: rgba($color-bg, 0.9);
+      border-color: $color-border;
+    }
+
+    &--active {
+      background: $color-bg;
+      border-color: $color-border;
+      box-shadow: 0 2px 10px rgba($color-shadow, 0.07);
+
+      .app-sidebar__nav-icon {
+        color: $color-accent;
+      }
+
+      .app-sidebar__nav-label {
+        color: $color-text;
+      }
+    }
+
+    &--user {
+      margin-top: 2px;
+    }
+  }
+
+  //  Icon
+  &__nav-icon {
+    flex: 0 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text-muted;
+    transition: color 0.15s ease;
+
+    &--avatar {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      border: 1.5px solid $color-border;
+      border-radius: 50%;
+      background: $color-surface;
+      color: $color-text-sec;
+      font-size: 0;
+    }
+  }
+
+  &__nav-item:hover &__nav-icon {
+    color: $color-text-sec;
+  }
+
+  //  Text (hidden when collapsed)
+  &__nav-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity $transition, transform $transition;
+    pointer-events: none;
+  }
+
+  &--expanded &__nav-text {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  &__nav-label {
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: $color-text-sec;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  &__nav-desc {
+    font-family: "DM Sans", sans-serif;
+    font-size: 10.5px;
+    color: $color-text-muted;
+    white-space: nowrap;
+  }
+
+  &__nav-arrow {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: $color-accent;
+    opacity: 0.6;
+  }
+
+  //  Footer
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 8px 12px;
+    border-top: 1.5px solid $color-border;
+    flex-shrink: 0;
+  }
+}
+
+//  Content area (offset by collapsed sidebar)
+.app-content {
+  overflow: hidden;
+  flex: 1;
+  margin-left: $sidebar-collapsed;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left $transition;
+}
+
+//  Navbar
+.app-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 24px;
+  background: rgba($color-bg, 0.88);
+  border-bottom: 1.5px solid $color-border;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  &__username {
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: $color-text-sec;
+  }
+
+  &__breadcrumb {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+  }
+
+  &__icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1.5px solid $color-border;
+    border-radius: 9px;
+    background: transparent;
+    color: $color-text-muted;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      border-color: $color-accent;
+      color: $color-accent;
+      background: rgba($color-accent, 0.06);
+    }
+  }
+
+  &__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1.5px solid $color-border;
+    border-radius: 50%;
+    background: $color-surface;
+    color: $color-text-sec;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      border-color: $color-accent;
+      box-shadow: 0 0 0 3px rgba($color-accent, 0.1);
+    }
+  }
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

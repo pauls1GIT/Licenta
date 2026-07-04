@@ -1,0 +1,118 @@
+﻿[
+  {
+    "sentence": "The old man carefully opened the heavy wooden door.",
+    "romanization": "ðə oʊld mæn  ·  ˈkɛrfəli  ·  ˈoʊpənd  ·  ðə ˈhɛvi ˈwʊdən dɔːr",
+    "tokens": [
+      { "id": 0, "word": "The", "tr": "the", "pos": "Determiner", "col": "determiner" },
+      { "id": 1, "word": "old", "tr": "aged", "pos": "Adjective", "col": "adjective" },
+      { "id": 2, "word": "man", "tr": "person", "pos": "Noun", "col": "noun" },
+      { "id": 3, "word": "carefully", "tr": "with care", "pos": "Adverb", "col": "adverb" },
+      { "id": 4, "word": "opened", "tr": "to open", "pos": "Verb", "col": "verb" },
+      { "id": 5, "word": "the", "tr": "the", "pos": "Determiner", "col": "determiner" },
+      { "id": 6, "word": "heavy", "tr": "weighty", "pos": "Adjective", "col": "adjective" },
+      { "id": 7, "word": "wooden", "tr": "of wood", "pos": "Adjective", "col": "adjective" },
+      { "id": 8, "word": "door", "tr": "entrance", "pos": "Noun", "col": "noun" },
+      { "id": 9, "word": ".", "tr": "", "pos": "Punct.", "col": "punctuation" }
+    ],
+    "phrases": [
+      { "id": "np1", "label": "Noun Phrase", "tids": [0, 1, 2], "level": 0 },
+      { "id": "np2", "label": "Noun Phrase", "tids": [5, 6, 7, 8], "level": 0 },
+      { "id": "vp", "label": "Verb Phrase", "tids": [3, 4, 5, 6, 7, 8], "level": 1 },
+      { "id": "s", "label": "Sentence", "tids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "level": 2 }
+    ]
+  },
+  {
+    "sentence": "Die schöne Katze hat einen Apfel gegessen.",
+    "romanization": "diː ˈʃøːnə ˈkatsə hat ˈaɪnən ˈapfəl ɡəˈɛsən",
+    "tokens": [
+      { "id": 0, "word": "Die", "lemma": "die", "tr": "the", "pos": "Determiner", "col": "determiner" },
+      { "id": 1, "word": "schöne", "lemma": "schön", "tr": "beautiful", "pos": "Adjective", "col": "adjective" },
+      { "id": 2, "word": "Katze", "lemma": "Katze", "tr": "cat", "pos": "Noun", "col": "noun" },
+      { "id": 3, "word": "hat", "lemma": "haben", "tr": "has", "pos": "Auxiliary", "col": "verb" },
+      { "id": 4, "word": "einen", "lemma": "ein", "tr": "an", "pos": "Determiner", "col": "determiner" },
+      { "id": 5, "word": "Apfel", "lemma": "Apfel", "tr": "apple", "pos": "Noun", "col": "noun" },
+      { "id": 6, "word": "gegessen", "lemma": "essen", "tr": "eaten", "pos": "Verb", "col": "verb" },
+      { "id": 7, "word": ".", "lemma": ".", "tr": "", "pos": "Punct.", "col": "punctuation" }
+    ],
+    "phrases": [
+      { "id": "sp1", "label": "Subj. Phrase", "tids": [0, 1, 2], "level": 0 },
+      { "id": "np1", "label": "Noun Phrase", "tids": [4, 5], "level": 0 },
+      { "id": "vp1", "label": "Verb Phrase", "tids": [3, 4, 5, 6], "level": 1 },
+      { "id": "s1", "label": "Sentence", "tids": [0, 1, 2, 3, 4, 5, 6, 7], "level": 2 }
+    ]
+  },
+  {
+    "sentence": "Marul galben si para verde se certau de dimineata din cauza pisicii.",
+    "romanization": "Mah-rool gahl-ben shee pah-rah vehr-deh seh chehr-tau deh dee-mee-nyah-tsah deen kow-zah pee-see-chee-ee.",
+    "tokens": [
+      { "id": 0, "word": "Marul", "lemma": "măr", "tr": "The apple", "pos": "Noun", "col": "noun" },
+      { "id": 1, "word": "galben", "lemma": "galben", "tr": "yellow", "pos": "Adjective", "col": "adjective" },
+      { "id": 2, "word": "si", "lemma": "și", "tr": "and", "pos": "Conjunction", "col": "preposition" },
+      { "id": 3, "word": "para", "lemma": "pară", "tr": "the pear", "pos": "Noun", "col": "noun" },
+      { "id": 4, "word": "verde", "lemma": "verde", "tr": "green", "pos": "Adjective", "col": "adjective" },
+      { "id": 5, "word": "se", "lemma": "sine", "tr": "each other", "pos": "Refl. Pronoun", "col": "pronoun" },
+      { "id": 6, "word": "certau", "lemma": "certa", "tr": "were arguing", "pos": "Verb", "col": "verb" },
+      { "id": 7, "word": "de", "lemma": "de", "tr": "from", "pos": "Preposition", "col": "preposition" },
+      { "id": 8, "word": "dimineata", "lemma": "dimineață", "tr": "morning", "pos": "Noun", "col": "noun" },
+      { "id": 9, "word": "din", "lemma": "din", "tr": "from", "pos": "Preposition", "col": "preposition" },
+      { "id": 10, "word": "cauza", "lemma": "cauză", "tr": "cause / because of", "pos": "Noun", "col": "noun" },
+      { "id": 11, "word": "pisicii", "lemma": "pisică", "tr": "of the cat", "pos": "Noun", "col": "noun" },
+      { "id": 12, "word": ".", "lemma": ".", "tr": "", "pos": "Punct.", "col": "punctuation" }
+    ],
+    "phrases": [
+      { "id": "np1", "label": "Noun Phrase", "tids": [0, 1], "level": 0 },
+      { "id": "np2", "label": "Noun Phrase", "tids": [3, 4], "level": 0 },
+      { "id": "sp1", "label": "Subj. Phrase", "tids": [0, 1, 2, 3, 4], "level": 1 },
+      { "id": "vp1", "label": "Verb Phrase", "tids": [5, 6], "level": 0 },
+      { "id": "pp1", "label": "Prep. Phrase", "tids": [7, 8], "level": 0 },
+      { "id": "np3", "label": "Noun Phrase", "tids": [10, 11], "level": 0 },
+      { "id": "pp2", "label": "Prep. Phrase", "tids": [9, 10, 11], "level": 1 },
+      { "id": "s1", "label": "Sentence", "tids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "level": 2 }
+    ]
+  },
+  {
+    "sentence": "Am fost la cumparaturi dupa care am mers acasa sa ma joc pe calculator cu pisica mea care nu stie cat este ora.",
+    "romanization": "am fost la kumpərəˈturʲ ˈdupə ˈkare am mers aˈkasə sə mə ʒok pe kalkulaˈtor ku ˈpisika ˈmea ˈkare nu ˈʃtʲe kɨt ˈeste ˈora",
+    "tokens": [
+      { "id": 0, "word": "Am", "lemma": "fi", "tr": "I have", "pos": "Auxiliary", "col": "verb" },
+      { "id": 1, "word": "fost", "lemma": "fi", "tr": "been", "pos": "Verb", "col": "verb" },
+      { "id": 2, "word": "la", "lemma": "la", "tr": "at", "pos": "Preposition", "col": "preposition" },
+      { "id": 3, "word": "cumparaturi", "lemma": "cumparatura", "tr": "shopping", "pos": "Noun", "col": "noun" },
+      { "id": 4, "word": "dupa", "lemma": "dupa", "tr": "after", "pos": "Preposition", "col": "preposition" },
+      { "id": 5, "word": "care", "lemma": "care", "tr": "which", "pos": "Pronoun", "col": "pronoun" },
+      { "id": 6, "word": "am", "lemma": "fi", "tr": "have", "pos": "Auxiliary", "col": "verb" },
+      { "id": 7, "word": "mers", "lemma": "merge", "tr": "gone", "pos": "Verb", "col": "verb" },
+      { "id": 8, "word": "acasa", "lemma": "acasa", "tr": "home", "pos": "Adverb", "col": "adverb" },
+      { "id": 9, "word": "sa", "lemma": "sa", "tr": "to (subj.)", "pos": "Particle", "col": "adverb" },
+      { "id": 10, "word": "ma", "lemma": "ma", "tr": "myself", "pos": "Pronoun", "col": "pronoun" },
+      { "id": 11, "word": "joc", "lemma": "juca", "tr": "play", "pos": "Verb", "col": "verb" },
+      { "id": 12, "word": "pe", "lemma": "pe", "tr": "on", "pos": "Preposition", "col": "preposition" },
+      { "id": 13, "word": "calculator", "lemma": "calculator", "tr": "computer", "pos": "Noun", "col": "noun" },
+      { "id": 14, "word": "cu", "lemma": "cu", "tr": "with", "pos": "Preposition", "col": "preposition" },
+      { "id": 15, "word": "pisica", "lemma": "pisica", "tr": "cat", "pos": "Noun", "col": "noun" },
+      { "id": 16, "word": "mea", "lemma": "meu", "tr": "my", "pos": "Determiner", "col": "determiner" },
+      { "id": 17, "word": "care", "lemma": "care", "tr": "who", "pos": "Pronoun", "col": "pronoun" },
+      { "id": 18, "word": "nu", "lemma": "nu", "tr": "not", "pos": "Adverb", "col": "adverb" },
+      { "id": 19, "word": "stie", "lemma": "sti", "tr": "knows", "pos": "Verb", "col": "verb" },
+      { "id": 20, "word": "cat", "lemma": "cat", "tr": "what", "pos": "Adverb", "col": "adverb" },
+      { "id": 21, "word": "este", "lemma": "fi", "tr": "is", "pos": "Verb", "col": "verb" },
+      { "id": 22, "word": "ora", "lemma": "ora", "tr": "the hour", "pos": "Noun", "col": "noun" },
+      { "id": 23, "word": ".", "lemma": ".", "tr": "", "pos": "Punct.", "col": "punctuation" }
+    ],
+    "phrases": [
+      { "id": "np1", "label": "Noun Phrase", "tids": [3], "level": 0 },
+      { "id": "pp1", "label": "Prep. Phrase", "tids": [2, 3], "level": 1 },
+      { "id": "pp2", "label": "Prep. Phrase", "tids": [4, 5], "level": 0 },
+      { "id": "vp1", "label": "Verb Phrase", "tids": [0, 1, 2, 3, 4, 5, 6, 7, 8], "level": 2 },
+      { "id": "np2", "label": "Noun Phrase", "tids": [13], "level": 0 },
+      { "id": "pp3", "label": "Prep. Phrase", "tids": [12, 13], "level": 1 },
+      { "id": "np3", "label": "Noun Phrase", "tids": [15, 16], "level": 0 },
+      { "id": "pp4", "label": "Prep. Phrase", "tids": [14, 15, 16], "level": 1 },
+      { "id": "np4", "label": "Noun Phrase", "tids": [22], "level": 0 },
+      { "id": "vp2", "label": "Verb Phrase", "tids": [21, 22], "level": 1 },
+      { "id": "vp3", "label": "Verb Phrase", "tids": [18, 19, 20, 21, 22], "level": 2 },
+      { "id": "vp4", "label": "Verb Phrase", "tids": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "level": 3 },
+      { "id": "s1", "label": "Sentence", "tids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "level": 4 }
+    ]
+  }
+]

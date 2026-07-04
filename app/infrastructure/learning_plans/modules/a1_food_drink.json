@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "a1_food_drink",
+  "language": null,
+  "level": "A1",
+  "title": "Food & Drink",
+  "subject": "Common food and drink vocabulary, and expressing simple preferences",
+  "prerequisites": ["a1_articles_nouns", "a1_numbers"],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language} and already knows articles, common nouns, and numbers. The current module focuses on food and drink vocabulary in {language}. The student should learn: (1) common foods (bread, cheese, meat, fish, rice, pasta, fruit, vegetables, apples, etc.); (2) common drinks (water, coffee, tea, milk, juice, wine, beer); (3) basic meal terms (breakfast, lunch, dinner); (4) simple expressions such as 'I like coffee' or 'I want a glass of water'; (5) ordering simple items politely. Generate exercises that include vocabulary recall, translation, and short ordering or preference sentences.",
+  "revision_prompt": "The student has already completed this module on food and drink vocabulary in {language} and is revisiting it for revision. Generate varied revision exercises that reinforce vocabulary and may introduce a few new food items. Pay attention to any criteria the student struggled with (see progress summary). Include short restaurant or shopping mini-dialogues.",
+  "criteria": [
+    {
+      "id": "food_vocabulary",
+      "description": "Recognize and produce at least 10 common food items in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 10
+    },
+    {
+      "id": "drink_vocabulary",
+      "description": "Recognize and produce at least 6 common drinks in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 6
+    },
+    {
+      "id": "meal_terms",
+      "description": "Use meal terms (breakfast, lunch, dinner) correctly in {language}",
+      "weight": 0.8,
+      "min_correct_exercises": 3
+    },
+    {
+      "id": "simple_food_sentences",
+      "description": "Construct a simple sentence about liking, wanting, or ordering food or drink in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 4
+    }
+  ]
+}

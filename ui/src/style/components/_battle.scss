@@ -1,0 +1,568 @@
+//
+// _battle.scss  —  Multiplayer Battle page
+//
+@use '../tokens' as *;
+
+$battle-font-display: "Playfair Display", Georgia, serif;
+$battle-font-ui:      "DM Sans", sans-serif;
+
+$color-win:  #1a8c5b;
+$color-lose: #c0392b;
+$color-tie:  #7c5ab8;
+
+//  Tab switcher
+.battle-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 100px;
+    border: 1.5px solid $color-border;
+    background: transparent;
+    font-family: $battle-font-ui;
+    font-size: 13px;
+    font-weight: 700;
+    color: $color-text-muted;
+    cursor: pointer;
+    transition: all $transition;
+
+    &:hover {
+      border-color: $color-accent;
+      color: $color-accent;
+      background: rgba($color-accent, 0.05);
+    }
+
+    &--active {
+      background: $color-accent;
+      border-color: $color-accent;
+      color: $color-surface;
+    }
+  }
+}
+
+//  Join panel
+.battle-join {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__hint {
+    margin: 0;
+    font-family: $battle-font-ui;
+    font-size: 13px;
+    color: $color-text-muted;
+  }
+
+  &__row {
+    display: flex;
+    gap: 12px;
+
+    @media (max-width: 480px) { flex-direction: column; }
+  }
+
+  &__input {
+    flex: 1;
+    padding: 11px 16px;
+    background: $color-bg;
+    border: 1.5px solid $color-border;
+    border-radius: 10px;
+    font-family: $battle-font-ui;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: $color-text;
+    outline: none;
+    transition: border-color $transition, box-shadow $transition;
+
+    &::placeholder {
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: $color-text-faint;
+      text-transform: none;
+    }
+
+    &:focus {
+      border-color: $color-accent;
+      box-shadow: 0 0 0 3px rgba($color-accent, 0.12);
+    }
+  }
+}
+
+//  Connection badge
+.battle-connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-family: $battle-font-ui;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  &--ok {
+    background: rgba($color-win, 0.08);
+    border: 1.5px solid rgba($color-win, 0.25);
+    color: $color-win;
+  }
+
+  &--pending {
+    background: rgba($color-accent, 0.06);
+    border: 1.5px solid rgba($color-accent, 0.2);
+    color: $color-accent;
+  }
+}
+
+//  Lobby code card
+.battle-code-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.battle-code {
+  font-family: $battle-font-display;
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  color: $color-accent;
+}
+
+.battle-code-copy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid $color-border;
+  border-radius: 10px;
+  background: $color-bg;
+  color: $color-text-muted;
+  cursor: pointer;
+  transition: all $transition;
+  flex-shrink: 0;
+
+  &:hover {
+    border-color: $color-accent;
+    color: $color-accent;
+    background: rgba($color-accent, 0.06);
+  }
+}
+
+//  Players list
+.battle-players {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.battle-player {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba($color-accent, 0.12);
+    border: 1.5px solid rgba($color-accent, 0.25);
+    font-family: $battle-font-display;
+    font-size: 15px;
+    font-weight: 700;
+    color: $color-accent;
+    flex-shrink: 0;
+
+    &--ghost {
+      background: $color-bg;
+      border-style: dashed;
+      color: $color-text-faint;
+    }
+
+    &--sm {
+      width: 28px;
+      height: 28px;
+      font-size: 12px;
+    }
+  }
+
+  &__name {
+    font-family: $battle-font-ui;
+    font-size: 14px;
+    font-weight: 600;
+    color: $color-text;
+
+    &--ghost {
+      color: $color-text-faint;
+      font-weight: 400;
+      font-style: italic;
+    }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-family: $battle-font-ui;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba($color-accent, 0.08);
+    border: 1.5px solid rgba($color-accent, 0.22);
+    color: $color-accent;
+    margin-left: 4px;
+
+    &--winner {
+      background: rgba(#f0a500, 0.1);
+      border-color: rgba(#f0a500, 0.3);
+      color: #c47f00;
+    }
+  }
+
+  &--waiting {
+    opacity: 0.6;
+  }
+}
+
+//  Lobby actions row
+.battle-lobby-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+//  Progress bar
+.battle-progress {
+  margin-bottom: 20px;
+
+  &__label {
+    font-family: $battle-font-ui;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+    margin-bottom: 8px;
+  }
+
+  &__bar-wrap {
+    height: 4px;
+    background: $color-border-alt;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  &__bar {
+    height: 100%;
+    background: $color-accent;
+    border-radius: 100px;
+    transition: width 0.4s ease;
+  }
+}
+
+//  Timer
+.battle-timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: $color-text-muted;
+  font-family: $battle-font-ui;
+
+  &__seconds {
+    font-size: 14px;
+    font-weight: 700;
+    min-width: 28px;
+  }
+
+  &__track {
+    flex: 1;
+    height: 6px;
+    background: $color-border-alt;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    background: $color-accent;
+    border-radius: 100px;
+    transition: width 0.9s linear, background 0.3s ease;
+  }
+
+  &--danger {
+    color: $color-lose;
+
+    .battle-timer__fill { background: $color-lose; }
+    .battle-timer__seconds { color: $color-lose; }
+  }
+}
+
+//  Question card
+.battle-question-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.battle-question__prompt {
+  margin: 0;
+  font-family: $battle-font-display;
+  font-size: clamp(18px, 3vw, 26px);
+  color: $color-text;
+  line-height: 1.4;
+}
+
+.battle-answered {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba($color-win, 0.07);
+  border: 1.5px solid rgba($color-win, 0.22);
+  color: $color-win;
+  font-family: $battle-font-ui;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+//  Generating spinner
+.battle-generating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  gap: 16px;
+
+  &__spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid $color-border;
+    border-top-color: $color-accent;
+    border-radius: 50%;
+    animation: battle-spin 0.9s linear infinite;
+  }
+
+  &__label {
+    margin: 0;
+    font-family: $battle-font-display;
+    font-size: 20px;
+    color: $color-text;
+  }
+
+  &__sub {
+    margin: 0;
+    font-family: $battle-font-ui;
+    font-size: 13px;
+    color: $color-text-muted;
+  }
+}
+
+@keyframes battle-spin {
+  to { transform: rotate(360deg); }
+}
+
+//  Round result
+.battle-round-result {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &__answer {
+    margin: 0;
+    font-family: $battle-font-ui;
+    font-size: 14px;
+    color: $color-text-muted;
+
+    strong {
+      color: $color-text;
+      font-weight: 700;
+    }
+  }
+
+  &__next {
+    margin: 0;
+    font-family: $battle-font-ui;
+    font-size: 12px;
+    color: $color-text-faint;
+    text-align: center;
+  }
+}
+
+//  Scoreboard
+.battle-scoreboard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: $color-bg;
+    border: 1.5px solid $color-border;
+
+    &--me {
+      background: rgba($color-accent, 0.04);
+      border-color: rgba($color-accent, 0.22);
+    }
+  }
+
+  &__player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: $battle-font-ui;
+    font-size: 13px;
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__correct {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: $battle-font-ui;
+    font-size: 12px;
+    font-weight: 700;
+
+    &--yes { color: $color-win; }
+    &--no  { color: $color-lose; }
+  }
+
+  &__total {
+    font-family: $battle-font-ui;
+    font-size: 12px;
+    color: $color-text-muted;
+  }
+}
+
+//  Game over hero
+.battle-gameover-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 24px 32px;
+  text-align: center;
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    margin-bottom: 8px;
+
+    &--win {
+      background: rgba($color-win, 0.1);
+      border: 2px solid rgba($color-win, 0.3);
+      color: $color-win;
+    }
+    &--lose {
+      background: rgba($color-lose, 0.07);
+      border: 2px solid rgba($color-lose, 0.22);
+      color: $color-lose;
+    }
+    &--tie {
+      background: rgba($color-tie, 0.08);
+      border: 2px solid rgba($color-tie, 0.25);
+      color: $color-tie;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $battle-font-display;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    color: $color-text;
+  }
+
+  &__sub {
+    margin: 0;
+    font-family: $battle-font-ui;
+    font-size: 14px;
+    color: $color-text-muted;
+  }
+}
+
+//  Final scores
+.battle-final-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 !important;
+}
+
+.battle-final-score-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1.5px solid $color-border-alt;
+
+  &:last-child { border-bottom: none; }
+
+  &--me {
+    background: rgba($color-accent, 0.03);
+  }
+
+  &__rank {
+    font-family: $battle-font-display;
+    font-size: 18px;
+    font-weight: 700;
+    color: $color-text-faint;
+    min-width: 24px;
+  }
+
+  &__name {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: $battle-font-ui;
+    font-size: 14px;
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__pts {
+    font-family: $battle-font-display;
+    font-size: 20px;
+    font-weight: 700;
+    color: $color-text;
+  }
+}

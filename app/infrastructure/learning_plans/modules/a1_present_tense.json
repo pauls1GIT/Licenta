@@ -1,0 +1,38 @@
+﻿{
+  "schema_version": 1,
+  "id": "a1_present_tense",
+  "language": null,
+  "level": "A1",
+  "title": "Present Tense — Regular Verbs",
+  "subject": "Conjugating regular verbs in the present tense",
+  "prerequisites": ["a1_greetings", "a1_numbers"],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language} and has already learned basic greetings and numbers. The current module focuses on the present tense for regular verbs in {language}. The student should learn: (1) how regular verbs are conjugated in the present tense in {language} for all persons (I / you / he-she / we / you-all / they); (2) identifying the subject pronoun and matching it to the correct verb form; (3) constructing simple present-tense sentences using these verbs. Since the student already knows greetings and numbers, exercises may incorporate those themes (e.g. 'I speak with three friends'). Generate a mix of conjugation drills, gap-fill exercises, and short translation tasks at A1 level.",
+  "revision_prompt": "The student has already completed this module on {language} present-tense regular verbs and is revisiting it for revision. They are familiar with regular verb conjugation patterns in {language}. Generate varied revision exercises that reinforce the same patterns but introduce new vocabulary verbs or more complex sentences. Pay attention to any criteria the student struggled with (see progress summary). Include short paragraph-level translation exercises to deepen fluency.",
+  "criteria": [
+    {
+      "id": "verb_conjugation_pattern",
+      "description": "Correctly conjugate a regular verb in the present tense in {language} for all six persons",
+      "weight": 1.0
+    },
+    {
+      "id": "subject_pronoun_agreement",
+      "description": "Select the correct verb form in {language} based on the subject pronoun",
+      "weight": 1.0
+    },
+    {
+      "id": "present_tense_in_context",
+      "description": "Construct or translate a complete present-tense sentence in {language} using a regular verb",
+      "weight": 1.0
+    },
+    {
+      "id": "multiple_verb_types",
+      "description": "Demonstrate correct conjugation across at least two different verb classes or endings in {language}",
+      "weight": 1.0
+    },
+    {
+      "id": "present_tense_negation",
+      "description": "Form a negative present-tense sentence in {language}",
+      "weight": 0.8
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+﻿//
+// _learn.scss  —  Learn-page specific styles
+// Generic shell lives in _page.scss
+//
+@use '../tokens' as *;
+
+$learn-font-display: "Playfair Display", Georgia, serif;
+$learn-font-ui:      "DM Sans", sans-serif;
+
+//  Passage card
+.passage {
+  position: relative;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1.5px solid $color-border;
+    border-radius: 100px;
+    background: transparent;
+    font-family: $learn-font-ui;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+
+    &:hover {
+      border-color: $color-accent;
+      color: $color-accent;
+      background: rgba($color-accent, 0.05);
+    }
+
+    &--active {
+      border-color: $color-accent;
+      background: rgba($color-accent, 0.07);
+      color: $color-accent;
+    }
+  }
+
+  &__body {
+    position: relative;
+  }
+
+  &__text {
+    font-family: $learn-font-display;
+    font-size: clamp(15px, 1.8vw, 19px);
+    line-height: 1.75;
+    color: $color-text;
+    margin: 0;
+
+    &--translation {
+      font-family: $learn-font-ui;
+      font-size: 15px;
+      line-height: 1.8;
+      color: $color-text-sec;
+    }
+  }
+
+  &__divider {
+    border: none;
+    border-top: 1.5px solid $color-border-alt;
+    margin: 20px 0;
+  }
+}
+
+//  Explanation tabs
+.explain-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+
+  &__btn {
+    padding: 7px 18px;
+    border: 1.5px solid $color-border;
+    border-radius: 100px;
+    background: $color-surface;
+    font-family: $learn-font-ui;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      border-color: $color-accent;
+      color: $color-accent;
+    }
+
+    &--active {
+      background: $color-accent;
+      border-color: $color-accent;
+      color: $color-surface;
+    }
+  }
+}
+
+//  Grammar notes
+.grammar-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    background: $color-bg;
+    border: 1.5px solid $color-border-alt;
+    border-radius: 12px;
+    font-family: $learn-font-ui;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: $color-text;
+  }
+
+  &__bullet {
+    flex: 0 0 6px;
+    width:  6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $color-accent;
+    margin-top: 7px;
+  }
+}
+
+//  Vocabulary table
+.vocab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1.5px solid $color-border;
+  border-radius: 14px;
+  overflow: hidden;
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) 2fr auto;
+    gap: 16px;
+    align-items: start;
+    padding: 14px 20px;
+    border-bottom: 1.5px solid $color-border-alt;
+    transition: background 0.12s ease;
+
+    &:last-child { border-bottom: none; }
+    &:hover { background: rgba($color-bg, 0.7); }
+  }
+
+  &__term {
+    font-family: $learn-font-display;
+    font-size: 15px;
+    font-weight: 700;
+    color: $color-text;
+    line-height: 1.3;
+  }
+
+  &__meaning {
+    font-family: $learn-font-ui;
+    font-size: 13px;
+    color: $color-text-sec;
+    line-height: 1.5;
+  }
+
+  &__note {
+    font-family: $learn-font-ui;
+    font-size: 11px;
+    color: $color-text-faint;
+    text-align: right;
+    font-style: italic;
+    line-height: 1.5;
+  }
+}
+
+//  Patterns
+.pattern-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__item {
+    padding: 18px 20px 16px;
+    background: $color-surface;
+    border: 1.5px solid $color-border;
+    border-radius: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      border-color: rgba($color-accent, 0.3);
+      box-shadow: 0 4px 16px rgba($color-shadow, 0.06);
+    }
+  }
+
+  &__pattern {
+    font-family: $learn-font-display;
+    font-size: 16px;
+    font-weight: 700;
+    color: $color-accent;
+    margin: 0 0 4px;
+  }
+
+  &__meaning {
+    font-family: $learn-font-ui;
+    font-size: 13px;
+    color: $color-text-sec;
+    margin: 0 0 10px;
+  }
+
+  &__example {
+    font-family: $learn-font-ui;
+    font-size: 12px;
+    color: $color-text-muted;
+    background: $color-bg;
+    border: 1.5px solid $color-border-alt;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 0;
+    font-style: italic;
+  }
+}
+
+//  Quiz
+.quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  &__submit {
+    padding: 12px 32px;
+    background: $color-accent;
+    color: $color-surface;
+    border: none;
+    border-radius: 100px;
+    font-family: $learn-font-ui;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover:not(:disabled) {
+      background: darken($color-accent, 8%);
+      box-shadow: 0 4px 16px rgba($color-shadow, 0.2);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__score {
+    font-family: $learn-font-display;
+    font-size: 20px;
+    font-weight: 700;
+    color: $color-text;
+  }
+
+  &__score-sub {
+    font-family: $learn-font-ui;
+    font-size: 12px;
+    color: $color-text-muted;
+    margin-left: 8px;
+  }
+}
+
+//  Question card
+.qcard {
+  background: $color-surface;
+  border: 1.5px solid $color-border;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+
+  &--correct  { border-color: #4caf82; }
+  &--wrong    { border-color: #d96060; }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 20px 14px;
+  }
+
+  &__num {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: $color-bg;
+    border: 1.5px solid $color-border;
+    font-family: $learn-font-ui;
+    font-size: 11px;
+    font-weight: 700;
+    color: $color-text-muted;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  &--correct &__num {
+    background: rgba(76, 175, 130, 0.1);
+    border-color: #4caf82;
+    color: #4caf82;
+  }
+
+  &--wrong &__num {
+    background: rgba(217, 96, 96, 0.1);
+    border-color: #d96060;
+    color: #d96060;
+  }
+
+  &__question {
+    font-family: $learn-font-ui;
+    font-size: 14px;
+    font-weight: 600;
+    color: $color-text;
+    line-height: 1.55;
+    flex: 1;
+    margin: 0;
+  }
+
+  &__body {
+    padding: 0 20px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  // MCQ options
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border: 1.5px solid $color-border;
+    border-radius: 10px;
+    cursor: pointer;
+    background: $color-surface;
+    transition: border-color 0.12s ease, background 0.12s ease;
+    font-family: $learn-font-ui;
+    font-size: 13px;
+    color: $color-text;
+
+    &:hover:not(&--disabled) {
+      border-color: rgba($color-accent, 0.4);
+      background: rgba($color-accent, 0.03);
+    }
+
+    &--selected {
+      border-color: $color-accent;
+      background: rgba($color-accent, 0.06);
+    }
+
+    &--correct-answer {
+      border-color: #4caf82 !important;
+      background: rgba(76, 175, 130, 0.07) !important;
+    }
+
+    &--wrong-answer {
+      border-color: #d96060 !important;
+      background: rgba(217, 96, 96, 0.06) !important;
+    }
+
+    &--disabled { cursor: default; }
+  }
+
+  &__radio {
+    flex: 0 0 16px;
+    width:  16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid $color-border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.12s ease;
+
+    &--filled {
+      border-color: $color-accent;
+      background: $color-accent;
+
+      &::after {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: white;
+      }
+    }
+  }
+
+  // True/False
+  &__tf {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__tf-btn {
+    flex: 1;
+    padding: 9px;
+    border: 1.5px solid $color-border;
+    border-radius: 10px;
+    background: $color-surface;
+    font-family: $learn-font-ui;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: $color-text-muted;
+    cursor: pointer;
+    transition: all 0.12s ease;
+
+    &:hover:not(&--disabled) {
+      border-color: $color-accent;
+      color: $color-accent;
+    }
+
+    &--selected {
+      border-color: $color-accent;
+      background: rgba($color-accent, 0.08);
+      color: $color-accent;
+    }
+
+    &--correct-answer {
+      border-color: #4caf82 !important;
+      background: rgba(76, 175, 130, 0.1) !important;
+      color: #4caf82 !important;
+    }
+
+    &--wrong-answer {
+      border-color: #d96060 !important;
+      background: rgba(217, 96, 96, 0.08) !important;
+      color: #d96060 !important;
+    }
+
+    &--disabled { cursor: default; }
+  }
+
+  // Free text
+  &__input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid $color-border;
+    border-radius: 10px;
+    background: $color-bg;
+    font-family: $learn-font-ui;
+    font-size: 13px;
+    color: $color-text;
+    outline: none;
+    transition: border-color 0.15s ease;
+
+    &:focus { border-color: $color-accent; }
+
+    &--correct { border-color: #4caf82 !important; background: rgba(76, 175, 130, 0.05); }
+    &--wrong   { border-color: #d96060 !important; background: rgba(217, 96, 96, 0.05); }
+
+    &:disabled { opacity: 0.8; cursor: default; }
+  }
+
+  // Feedback
+  &__feedback {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-family: $learn-font-ui;
+    font-size: 12.5px;
+    line-height: 1.55;
+    margin-top: 4px;
+
+    &--correct {
+      background: rgba(76, 175, 130, 0.08);
+      color: #2d7a58;
+      border: 1.5px solid rgba(76, 175, 130, 0.2);
+    }
+
+    &--wrong {
+      background: rgba(217, 96, 96, 0.07);
+      color: #a04040;
+      border: 1.5px solid rgba(217, 96, 96, 0.18);
+    }
+  }
+
+  &__feedback-icon {
+    flex: 0 0 auto;
+    font-size: 14px;
+    margin-top: 1px;
+  }
+}

@@ -1,0 +1,203 @@
+//
+// _leaderboard.scss  —  Leaderboard-specific styles
+// Generic shell lives in _page.scss
+//
+@use '../tokens' as *;
+
+$lb-font-display: "Playfair Display", Georgia, serif;
+$lb-font-ui:      "DM Sans", sans-serif;
+
+//  Medal colours
+$medal-gold:   #c9973a;
+$medal-silver: #7a91a8;
+$medal-bronze: #9c6b47;
+
+$medal-gold-bg:   #fdf5e6;
+$medal-silver-bg: #f3f6f9;
+$medal-bronze-bg: #faf2ec;
+
+$medal-gold-border:   #e8c97a;
+$medal-silver-border: #b8c8d8;
+$medal-bronze-border: #d4a882;
+
+//  Header range badge
+.lb-header {
+  &__range {
+    font-weight: 700;
+    color: $color-accent;
+  }
+}
+
+//  Podium
+.lb-podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 16px 0;
+
+  &__place {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    max-width: 160px;
+  }
+
+  &__avatar {
+    width:  52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: $lb-font-display;
+    font-size: 18px;
+    font-weight: 700;
+    color: $color-surface;
+    box-shadow: 0 4px 16px rgba($color-shadow, 0.18);
+    border: 2.5px solid transparent;
+
+    &--1 {
+      width: 64px;
+      height: 64px;
+      font-size: 22px;
+      background: $medal-gold;
+      border-color: $medal-gold-border;
+      box-shadow: 0 6px 24px rgba($medal-gold, 0.35);
+    }
+
+    &--2 {
+      background: $medal-silver;
+      border-color: $medal-silver-border;
+    }
+
+    &--3 {
+      background: $medal-bronze;
+      border-color: $medal-bronze-border;
+    }
+  }
+
+  &__name {
+    font-family: $lb-font-ui;
+    font-size: 12px;
+    font-weight: 700;
+    color: $color-text;
+    text-align: center;
+    margin: 0;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__xp {
+    font-family: $lb-font-display;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+
+    .lb-podium__place--1 & { color: $medal-gold;   font-size: 15px; }
+    .lb-podium__place--2 & { color: $medal-silver; }
+    .lb-podium__place--3 & { color: $medal-bronze; }
+  }
+
+  // The physical block / step that forms the podium
+  &__block {
+    width: 100%;
+    border-radius: 14px 14px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid transparent;
+    border-bottom: none;
+
+    &--1 {
+      height: 90px;
+      background: $medal-gold-bg;
+      border-color: $medal-gold-border;
+    }
+
+    &--2 {
+      height: 66px;
+      background: $medal-silver-bg;
+      border-color: $medal-silver-border;
+    }
+
+    &--3 {
+      height: 48px;
+      background: $medal-bronze-bg;
+      border-color: $medal-bronze-border;
+    }
+  }
+
+  &__medal {
+    font-size: 22px;
+    line-height: 1;
+  }
+}
+
+//  Rank list (4th place and below)
+.lb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  &__item {
+    display: grid;
+    grid-template-columns: 36px 34px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1.5px solid $color-border-alt;
+    transition: background 0.12s ease;
+
+    &:last-child { border-bottom: none; }
+
+    &:hover { background: rgba($color-bg, 0.7); }
+  }
+
+  &__rank {
+    font-family: $lb-font-ui;
+    font-size: 12px;
+    font-weight: 700;
+    color: $color-text-faint;
+    text-align: center;
+  }
+
+  &__avatar {
+    width:  34px;
+    height: 34px;
+    border-radius: 50%;
+    background: $color-accent;
+    color: $color-surface;
+    font-family: $lb-font-display;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba($color-shadow, 0.1);
+    flex-shrink: 0;
+  }
+
+  &__name {
+    font-family: $lb-font-ui;
+    font-size: 13px;
+    font-weight: 600;
+    color: $color-text;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__xp {
+    font-family: $lb-font-display;
+    font-size: 14px;
+    font-weight: 700;
+    color: $color-accent;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,36 @@
+﻿//
+// _tokens.scss  —  Design tokens (single source of truth)
+// Usage in partials:  @use '../tokens' as *;
+// Usage in main:      @use 'style/tokens' as *;
+//
+
+//  Raw palette
+// Inspired by: Delft ceramics · House of Orange · Dutch Golden Age
+$palette-bg:         #f0f3f7;  // page background — cool Delftware porcelain
+$palette-surface:    #ffffff;  // card/sidebar surfaces
+$palette-border:     #c8d4e2;  // borders & dividers — blue-glaze ceramic
+$palette-border-alt: #dbe4ee;  // section labels, subtle rules
+$palette-accent:     #1c5fa8;  // primary accent — Delft cobalt blue
+$palette-text:       #0d1b2a;  // headings & primary text — Dutch night sky
+$palette-shadow:     #1c3f6e;  // shadow tint — deep cobalt
+$palette-muted:      #8099b0;  // secondary/placeholder text — blue-grey
+$palette-faint:      #9aafc2;  // tertiary text — pale Delft blue
+
+//  Semantic aliases
+$color-bg:          $palette-bg;
+$color-surface:     $palette-surface;
+$color-border:      $palette-border;
+$color-border-alt:  $palette-border-alt;
+$color-accent:      $palette-accent;
+$color-text:        $palette-text;
+$color-shadow:      $palette-shadow;
+$color-text-sec:    #4a6fa8;   // House of Orange — secondary text
+$color-text-muted:  $palette-muted;
+$color-text-faint:  $palette-faint;
+
+//  Motion
+$transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+
+//  Layout
+$sidebar-collapsed: 58px;
+$sidebar-expanded:  248px;

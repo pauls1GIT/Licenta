@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "a1_personal_pronouns",
+  "language": null,
+  "level": "A1",
+  "title": "Personal Pronouns",
+  "subject": "Subject pronouns: I, you, he, she, it, we, you-all, they",
+  "prerequisites": ["a1_greetings"],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language} and has already learned basic greetings. The current module focuses on personal subject pronouns in {language}. The student should learn: (1) the singular pronouns equivalent to 'I', 'you', 'he', 'she', and where applicable 'it'; (2) the plural pronouns equivalent to 'we', 'you-all', 'they'; (3) any formal/informal distinctions in {language} (e.g. tu/vous, du/Sie, t\u00fa/usted); (4) using the correct pronoun for a given subject. Generate simple A1-level exercises: matching English subjects to {language} pronouns, choosing the right pronoun for a described person, and short fill-in-the-blank tasks.",
+  "revision_prompt": "The student has already completed this module on {language} personal pronouns and is revisiting it for revision. They are familiar with the subject pronouns and any formal/informal distinctions in {language}. Generate varied revision exercises that reinforce the same patterns. Pay attention to any criteria the student struggled with (see progress summary). Include trickier scenarios such as choosing between formal and informal 'you', or identifying the right pronoun for groups of mixed gender.",
+  "criteria": [
+    {
+      "id": "singular_pronouns",
+      "description": "Recognize and produce singular subject pronouns (I, you, he, she) in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 4
+    },
+    {
+      "id": "plural_pronouns",
+      "description": "Recognize and produce plural subject pronouns (we, you-all, they) in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    },
+    {
+      "id": "formal_informal_you",
+      "description": "Distinguish between formal and informal 'you' in {language} where applicable",
+      "weight": 0.8
+    },
+    {
+      "id": "pronoun_in_context",
+      "description": "Choose the correct pronoun for a described subject in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+npx openapi-typescript-codegen --input ./openapi.json --output ./src/api --client fetch

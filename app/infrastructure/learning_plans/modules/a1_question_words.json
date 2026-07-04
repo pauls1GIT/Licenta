@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "a1_question_words",
+  "language": null,
+  "level": "A1",
+  "title": "Question Words",
+  "subject": "Forming basic questions with what, where, when, who, why, how",
+  "prerequisites": ["a1_present_tense", "a1_to_be_verb"],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language} and already knows the present tense of regular verbs and the verb 'to be'. The current module focuses on question words in {language}. The student should learn: (1) the basic interrogative words: what, where, when, who, why, how, how much/many; (2) the word order or particles {language} uses for questions; (3) constructing simple A1-level questions ('What is your name?', 'Where do you live?', 'How are you?'); (4) understanding short answers. Generate exercises that include matching question words to expected answers, translating questions, and gap-fill question construction.",
+  "revision_prompt": "The student has already completed this module on question words in {language} and is revisiting it for revision. Generate varied revision exercises that reinforce question formation. Pay attention to any criteria the student struggled with (see progress summary). Include slightly more complex question types and short Q&A dialogues.",
+  "criteria": [
+    {
+      "id": "question_word_vocabulary",
+      "description": "Recognize and produce the main question words (what, where, when, who, why, how) in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 6
+    },
+    {
+      "id": "question_word_order",
+      "description": "Use the correct word order or grammatical structure for questions in {language}",
+      "weight": 1.0
+    },
+    {
+      "id": "forming_simple_questions",
+      "description": "Form a complete simple question in {language} using a question word and a known verb",
+      "weight": 1.0,
+      "min_correct_exercises": 4
+    },
+    {
+      "id": "matching_questions_answers",
+      "description": "Match a question to a plausible short answer in {language}",
+      "weight": 0.8,
+      "min_correct_exercises": 4
+    }
+  ]
+}

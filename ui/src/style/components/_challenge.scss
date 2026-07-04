@@ -1,0 +1,363 @@
+//
+// _challenge.scss  —  Challenge page styles
+//
+@use '../tokens' as *;
+
+$ch-font-display: "Playfair Display", Georgia, serif;
+$ch-font-ui:      "DM Sans", sans-serif;
+
+//  Setup card
+.challenge-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &__selectors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    @media (max-width: 520px) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+//  Select field
+.challenge-select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__label {
+    font-family: $ch-font-ui;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+  }
+
+  &__wrapper {
+    position: relative;
+  }
+
+  &__input {
+    width: 100%;
+    padding: 10px 36px 10px 14px;
+    appearance: none;
+    background: $color-bg;
+    border: 1.5px solid $color-border;
+    border-radius: 10px;
+    font-family: $ch-font-ui;
+    font-size: 13px;
+    color: $color-text;
+    cursor: pointer;
+    outline: none;
+    transition: border-color $transition, box-shadow $transition;
+
+    &:focus {
+      border-color: $color-accent;
+      box-shadow: 0 0 0 3px rgba($color-accent, 0.12);
+    }
+
+    &:disabled { opacity: 0.55; cursor: not-allowed; }
+  }
+
+  &__icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-text-faint;
+    pointer-events: none;
+  }
+}
+
+//  Shared button
+.challenge-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: $ch-font-ui;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background $transition, box-shadow $transition,
+  border-color $transition, opacity $transition;
+
+  &--primary {
+    background: $color-accent;
+    border: 1.5px solid $color-accent;
+    color: $color-surface;
+    box-shadow: 0 2px 12px rgba($color-shadow, 0.18);
+
+    &:hover:not(:disabled) {
+      background: darken($color-accent, 7%);
+      border-color: darken($color-accent, 7%);
+      box-shadow: 0 4px 18px rgba($color-shadow, 0.25);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    border: 1.5px solid $color-border;
+    color: $color-text-muted;
+
+    &:hover:not(:disabled) {
+      border-color: $color-text-muted;
+      color: $color-text;
+    }
+  }
+
+  &:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  &__spin {
+    animation: challenge-spin 0.9s linear infinite;
+  }
+}
+
+@keyframes challenge-spin {
+  to { transform: rotate(360deg); }
+}
+
+//  Prompt card
+.challenge-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__text {
+    margin: 0;
+    font-family: $ch-font-display;
+    font-size: clamp(18px, 3vw, 24px);
+    color: $color-text;
+    line-height: 1.45;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+}
+
+//  Type badge
+.challenge-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-family: $ch-font-ui;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  width: fit-content;
+
+  &--tf {
+    background: rgba($color-accent, 0.08);
+    border: 1.5px solid rgba($color-accent, 0.22);
+    color: $color-accent;
+  }
+
+  &--tr {
+    background: rgba(#1a8c5b, 0.07);
+    border: 1.5px solid rgba(#1a8c5b, 0.22);
+    color: #1a7a50;
+  }
+}
+
+//  Answer card
+.challenge-answer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+  }
+}
+
+//  True / False buttons
+.challenge-tf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  &__btn {
+    padding: 18px 0;
+    background: $color-bg;
+    border: 2px solid $color-border;
+    border-radius: 14px;
+    font-family: $ch-font-display;
+    font-size: 18px;
+    font-weight: 700;
+    color: $color-text-muted;
+    cursor: pointer;
+    transition: all $transition;
+
+    &:hover {
+      border-color: $color-accent;
+      color: $color-accent;
+    }
+
+    &--selected {
+      background: rgba($color-accent, 0.08);
+      border-color: $color-accent;
+      color: $color-accent;
+      box-shadow: 0 2px 12px rgba($color-shadow, 0.1);
+    }
+  }
+}
+
+//  Text input
+.challenge-text-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: $color-bg;
+  border: 1.5px solid $color-border;
+  border-radius: 10px;
+  font-family: $ch-font-ui;
+  font-size: 14px;
+  color: $color-text;
+  outline: none;
+  transition: border-color $transition, box-shadow $transition;
+
+  &::placeholder { color: $color-text-faint; }
+
+  &:focus {
+    border-color: $color-accent;
+    box-shadow: 0 0 0 3px rgba($color-accent, 0.12);
+  }
+
+  &:disabled { opacity: 0.55; }
+}
+
+//  Error message
+.challenge-error {
+  padding: 10px 14px;
+  background: rgba(#c0392b, 0.07);
+  border: 1.5px solid rgba(#c0392b, 0.22);
+  border-radius: 10px;
+  font-family: $ch-font-ui;
+  font-size: 12px;
+  color: #c0392b;
+}
+
+//  Result card
+.challenge-result {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-radius: 18px;
+
+  &--correct {
+    background: rgba(#1a8c5b, 0.06);
+    border-color: rgba(#1a8c5b, 0.25);
+
+    .challenge-result__icon { color: #1a8c5b; }
+    .challenge-result__verdict { color: #1a7a50; }
+  }
+
+  &--wrong {
+    background: rgba(#c0392b, 0.05);
+    border-color: rgba(#c0392b, 0.2);
+
+    .challenge-result__icon { color: #c0392b; }
+    .challenge-result__verdict { color: #a93226; }
+  }
+
+  &__icon {
+    flex: 0 0 auto;
+  }
+
+  &__body {
+    flex: 1;
+  }
+
+  &__verdict {
+    margin: 0 0 4px;
+    font-family: $ch-font-display;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__sub {
+    margin: 0;
+    font-family: $ch-font-ui;
+    font-size: 13px;
+    color: $color-text-muted;
+  }
+
+  &__xp {
+    padding: 6px 14px;
+    background: rgba($color-accent, 0.1);
+    border: 1.5px solid rgba($color-accent, 0.25);
+    border-radius: 100px;
+    font-family: $ch-font-display;
+    font-size: 15px;
+    font-weight: 700;
+    color: $color-accent;
+    white-space: nowrap;
+  }
+}
+
+//  Recap card
+.challenge-recap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 !important; // override .page__card padding
+
+  &__row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 14px 28px;
+    border-bottom: 1.5px solid $color-border-alt;
+
+    &:last-child { border-bottom: none; }
+  }
+
+  &__key {
+    font-family: $ch-font-ui;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $color-text-faint;
+  }
+
+  &__val {
+    font-family: $ch-font-ui;
+    font-size: 13px;
+    color: $color-text;
+    line-height: 1.5;
+
+    &--correct { color: #1a7a50; font-weight: 600; }
+    &--wrong   { color: #a93226; font-weight: 600; }
+  }
+}
+
+//  Result actions
+.challenge-result-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+//  Loading / skeleton
+.challenge-loading {
+  font-family: $ch-font-ui;
+  font-size: 13px;
+  color: $color-text-faint;
+  padding: 8px 0;
+}

@@ -1,0 +1,192 @@
+﻿//
+// _page.scss  —  Generic page shell
+// Shared by every top-level page (Profile, Settings, …)
+// Usage: @use '../page' as *;  (or via main.scss forward)
+//
+@use '../tokens' as *;
+
+//  Shared variables
+$page-padding:          48px 40px 72px;
+$page-max-width:        860px;
+$page-eyebrow-size:     11px;
+$page-title-min:        28px;
+$page-title-fluid:      4vw;
+$page-title-max:        42px;
+$page-font-display:     "Playfair Display", Georgia, serif;
+$page-font-ui:          "DM Sans", sans-serif;
+
+//  Root wrapper
+// Every page: <div className="page">
+.page {
+  display: flex;
+  justify-content: center;
+  padding: $page-padding;
+  background: $color-bg;
+  min-height: 100%;
+
+  //  Inner container (max-width centred column)
+  &__container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: $page-max-width;
+  }
+
+  //  Page header
+  &__header {
+    margin-bottom: 40px;
+  }
+
+  &__eyebrow {
+    margin: 0 0 6px;
+    color: $color-accent;
+    font-family: $page-font-ui;
+    font-size: $page-eyebrow-size;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0 0 6px;
+    color: $color-text;
+    font-family: $page-font-display;
+    font-size: clamp(#{$page-title-min}, #{$page-title-fluid}, #{$page-title-max});
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  &__subtitle {
+    margin: 6px 0 0;
+    color: $color-text-muted;
+    font-family: $page-font-ui;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  //  Section divider
+  &__section {
+    margin-bottom: 32px;
+
+    & + & {
+      padding-top: 32px;
+      border-top: 1.5px solid $color-border-alt;
+    }
+  }
+
+  &__section-title {
+    margin: 0 0 16px;
+    color: $color-text;
+    font-family: $page-font-ui;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+  }
+
+  //  Card (surface box)
+  &__card {
+    padding: 28px 28px 24px;
+    background: $color-surface;
+    border: 1.5px solid $color-border;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba($color-shadow, 0.06);
+  }
+
+  //  Grid helpers
+  &__grid {
+    display: grid;
+    gap: 16px;
+
+    &--2 { grid-template-columns: repeat(2, 1fr); }
+    &--3 { grid-template-columns: repeat(3, 1fr); }
+    &--4 { grid-template-columns: repeat(4, 1fr); }
+
+    @media (max-width: 600px) {
+      &--2,
+      &--3,
+      &--4 { grid-template-columns: 1fr; }
+    }
+  }
+
+  //  Stat tile
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 22px 18px;
+    background: $color-surface;
+    border: 1.5px solid $color-border;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba($color-shadow, 0.05);
+    transition: box-shadow 0.18s ease, border-color 0.18s ease;
+
+    &:hover {
+      border-color: rgba($color-accent, 0.3);
+      box-shadow: 0 4px 20px rgba($color-shadow, 0.09);
+    }
+  }
+
+  &__stat-label {
+    font-family: $page-font-ui;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+  }
+
+  &__stat-value {
+    font-family: $page-font-display;
+    font-size: 30px;
+    font-weight: 700;
+    color: $color-text;
+    line-height: 1;
+  }
+
+  &__stat-sub {
+    font-family: $page-font-ui;
+    font-size: 12px;
+    color: $color-text-faint;
+    margin-top: 2px;
+  }
+
+  //  Pill badge
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border: 1.5px solid $color-border;
+    border-radius: 100px;
+    background: $color-bg;
+    font-family: $page-font-ui;
+    font-size: 11px;
+    font-weight: 700;
+    color: $color-text-sec;
+
+    &--accent {
+      border-color: rgba($color-accent, 0.3);
+      background: rgba($color-accent, 0.07);
+      color: $color-accent;
+    }
+  }
+
+  //  Full-width / full-height variant (used by Learning Plan)
+  &--full {
+    flex: 1;
+    padding: 0;
+    justify-content: stretch;
+    align-items: stretch;
+    min-height: 0;
+
+    .page__container {
+      max-width: none;
+      flex: 1;
+      min-height: 0;
+      padding: 20px 28px 28px;
+    }
+  }
+}
+

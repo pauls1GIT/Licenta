@@ -1,0 +1,48 @@
+﻿# Python compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables / secrets
+.env
+.env.*
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# IDE files
+.idea/
+.vscode/
+
+# Frontend dependencies
+node_modules/
+
+# Frontend build output
+dist/
+build/
+
+# Binary / compiled files
+*.exe
+*.dll
+*.so
+*.bin
+*.obj
+*.o
+*.lib
+*.pdb
+
+# OS files
+Thumbs.db
+.DS_Store

@@ -1,0 +1,13 @@
+from __future__ import annotations
+
+from typing import Protocol
+
+
+class PasswordHasher(Protocol):
+    def hash(self, password: str) -> str: ...
+    def verify(self, password: str, hashed: str) -> bool: ...
+
+
+class TokenService(Protocol):
+    def create_access_token(self, user_id: int) -> str: ...
+    def decode_user_id(self, token: str) -> int: ...

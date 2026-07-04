@@ -1,0 +1,112 @@
+@use 'tokens' as *;
+
+.markdown-body {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+
+  h1, h2, h3, h4 {
+    color: $color-text;
+    margin: 1.25em 0 0.5em;
+    line-height: 1.25;
+    &:first-child { margin-top: 0; }
+  }
+  
+  h1 { font-size: 1.6em; border-bottom: 1px solid $color-border-alt; padding-bottom: 0.3em; }
+  h2 { font-size: 1.4em; border-bottom: 1px solid $color-border-alt; padding-bottom: 0.3em; }
+  h3 { font-size: 1.2em; font-weight: 700; }
+  h4 { font-size: 1.1em; font-weight: 700; }
+
+  p { margin: 0 0 0.85em; &:last-child { margin-bottom: 0; } }
+
+  ul, ol {
+    padding-left: 1.4em;
+    margin: 0 0 0.85em;
+    li { margin-bottom: 0.3em; }
+  }
+
+  strong { font-weight: 700; color: inherit; }
+  em { font-style: italic; opacity: 0.9; }
+
+  code {
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 0.9em;
+    background: rgba($color-text, 0.05);
+    border: 1px solid $color-border;
+    border-radius: 4px;
+    padding: 1px 4px;
+  }
+
+  pre {
+    background: $color-bg;
+    border: 1.5px solid $color-border;
+    border-radius: 10px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 0 0 1em;
+    code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.9em;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 1em;
+    font-size: 0.95em;
+
+    th {
+      background: rgba($color-accent, 0.06);
+      font-weight: 700;
+      color: $color-accent;
+      text-align: left;
+      padding: 7px 12px;
+      border: 1px solid $color-border-alt;
+    }
+    td {
+      padding: 7px 12px;
+      border: 1px solid $color-border-alt;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: $color-bg; }
+  }
+
+  blockquote {
+    border-left: 4px solid $color-accent;
+    margin: 0 0 1.25em;
+    padding: 10px 16px;
+    background: rgba($color-accent, 0.04);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    p { margin: 0; color: $color-text-muted; }
+  }
+
+  hr {
+    border: none;
+    border-top: 1.5px solid $color-border-alt;
+    margin: 1.5em 0;
+  }
+}
+
+// Inline markdown for small snippets (feedback, grammar notes)
+.markdown-inline {
+  display: inline-block;
+  width: 100%;
+
+  p { display: inline; margin: 0; }
+  ul, ol { display: block; margin: 0.5em 0; }
+  
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+  code {
+    font-family: monospace;
+    background: rgba($color-text, 0.05);
+    padding: 1px 3px;
+    border-radius: 3px;
+    font-size: 0.95em;
+  }
+}

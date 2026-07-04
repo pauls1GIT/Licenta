@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "a1_colors",
+  "language": null,
+  "level": "A1",
+  "title": "Colors",
+  "subject": "Basic color vocabulary and simple adjective use",
+  "prerequisites": ["a1_articles_nouns"],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language} and already knows basic articles and nouns. The current module focuses on colors in {language}. The student should learn: (1) the names of basic colors (red, blue, green, yellow, black, white, orange, purple, pink, brown, grey); (2) how color adjectives work in {language}, including agreement with the noun's gender and number where applicable, and word order (before or after the noun); (3) building simple noun phrases like 'a red book' or 'the blue car'. Generate exercises that include color recognition, translation of color phrases, and short fill-in-the-blank sentences.",
+  "revision_prompt": "The student has already completed this module on colors in {language} and is revisiting it for revision. Generate varied revision exercises that reinforce color names and adjective agreement. Pay attention to any criteria the student struggled with (see progress summary). Include exercises with plural nouns and feminine/masculine forms where applicable.",
+  "criteria": [
+    {
+      "id": "color_vocabulary",
+      "description": "Recognize and produce at least 8 basic color names in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 8
+    },
+    {
+      "id": "adjective_agreement",
+      "description": "Apply gender and number agreement to color adjectives where {language} requires it",
+      "weight": 1.0
+    },
+    {
+      "id": "adjective_word_order",
+      "description": "Place the color adjective in the correct position relative to the noun in {language}",
+      "weight": 1.0
+    },
+    {
+      "id": "color_in_context",
+      "description": "Construct a short noun phrase or sentence describing the color of an object in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    }
+  ]
+}

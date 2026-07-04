@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "a1_family",
+  "language": null,
+  "level": "A1",
+  "title": "Family Members",
+  "subject": "Vocabulary for family members and describing one's family",
+  "prerequisites": ["a1_articles_nouns", "a1_to_be_verb"],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language} and already knows articles, common nouns, and the verb 'to be'. The current module focuses on family vocabulary in {language}. The student should learn: (1) immediate family terms (mother, father, parent, brother, sister, son, daughter, child); (2) extended family terms (grandmother, grandfather, aunt, uncle, cousin); (3) marital terms (husband, wife); (4) simple sentences like 'This is my mother' or 'I have one brother', using vocabulary they already know. Generate exercises mixing vocabulary recall, translation, and short descriptive sentences about family.",
+  "revision_prompt": "The student has already completed this module on family vocabulary in {language} and is revisiting it for revision. Generate varied revision exercises that reinforce family terms. Pay attention to any criteria the student struggled with (see progress summary). Include slightly more challenging tasks like describing a small family in 2-3 sentences or talking about ages and relationships.",
+  "criteria": [
+    {
+      "id": "immediate_family",
+      "description": "Recognize and produce immediate family vocabulary (mother, father, brother, sister, etc.) in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 6
+    },
+    {
+      "id": "extended_family",
+      "description": "Recognize and produce extended family vocabulary (grandparents, aunt, uncle, cousin) in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 5
+    },
+    {
+      "id": "describing_family_member",
+      "description": "Construct a simple sentence introducing or describing a family member in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    },
+    {
+      "id": "gender_agreement_family",
+      "description": "Use the correct grammatical gender for family terms in {language} where applicable",
+      "weight": 0.8
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "a1_negation",
+  "language": null,
+  "level": "A1",
+  "title": "Negation",
+  "subject": "Forming negative sentences in the present tense",
+  "prerequisites": ["a1_present_tense"],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language} and already knows the present tense of regular verbs. The current module focuses on negation in {language}. The student should learn: (1) the basic negation pattern in {language} (e.g. French 'ne...pas', Spanish 'no', German 'nicht/kein', Russian '\u043d\u0435'); (2) where the negation word(s) go in the sentence; (3) negating sentences with both regular verbs and the verb 'to be'; (4) using common negative phrases such as 'I don't know' or 'I don't speak X'. Generate exercises that include transforming positive sentences into negative ones, translation, and gap-fill negation tasks.",
+  "revision_prompt": "The student has already completed this module on negation in {language} and is revisiting it for revision. Generate varied revision exercises that reinforce negative sentence construction. Pay attention to any criteria the student struggled with (see progress summary). Include slightly more complex negative patterns such as 'never', 'nothing', or 'no one' if appropriate at A1 level.",
+  "criteria": [
+    {
+      "id": "negation_pattern",
+      "description": "Apply the basic negation pattern of {language} to a present-tense sentence",
+      "weight": 1.0
+    },
+    {
+      "id": "negation_word_order",
+      "description": "Place the negation word(s) in the correct position in a sentence in {language}",
+      "weight": 1.0
+    },
+    {
+      "id": "negating_to_be",
+      "description": "Form a negative sentence using the verb 'to be' in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    },
+    {
+      "id": "transform_positive_to_negative",
+      "description": "Transform a positive present-tense sentence into a negative one in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 4
+    }
+  ]
+}

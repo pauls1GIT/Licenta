@@ -1,0 +1,437 @@
+//
+// _learning_plan_reactflow.scss — additions for React Flow + new UI
+// Append this to your existing _learning_plan.scss
+// (or @use it from your main stylesheet entry point)
+//
+@use '../tokens' as *;
+
+$lp-font-ui:      "DM Sans", sans-serif;
+$lp-font-display: "Playfair Display", Georgia, serif;
+
+$lp-green:   #3d9e72;
+$lp-orange:  #e07b2a;
+$lp-red:     #c94f4f;
+$lp-grey:    #8099b0;
+
+// ------------------------------------------------------------------------------
+// Stats bar
+// ------------------------------------------------------------------------------
+.lp-stats {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 2fr auto;
+  gap: 16px;
+  align-items: center;
+  background: $color-surface;
+  border: 1.5px solid $color-border;
+  border-radius: 14px;
+  padding: 12px 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 12px rgba($color-shadow, 0.05);
+
+  &__main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 16px;
+    border-right: 1.5px dashed $color-border-alt;
+  }
+
+  &__ring {
+    --pct: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background:
+            conic-gradient(
+                    $lp-green 0%,
+                    $lp-green calc(var(--pct) * 1%),
+                    $color-border-alt calc(var(--pct) * 1%),
+                    $color-border-alt 100%
+            );
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    position: relative;
+    transition: background 0.5s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      background: $color-surface;
+      border-radius: 50%;
+    }
+  }
+
+  &__ring-num {
+    position: relative;
+    font-family: $lp-font-display;
+    font-size: 12px;
+    font-weight: 700;
+    color: $color-text;
+    z-index: 1;
+  }
+
+  &__main-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__main-label {
+    font-family: $lp-font-ui;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $color-text-faint;
+  }
+
+  &__main-value {
+    font-family: $lp-font-ui;
+    font-size: 12px;
+    font-weight: 700;
+    color: $color-text;
+    line-height: 1.3;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  &__cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    padding: 5px;
+    border-radius: 8px;
+    box-sizing: content-box;
+
+    &--green  { color: $lp-green;     background: rgba($lp-green, 0.1); }
+    &--orange { color: $lp-orange;    background: rgba($lp-orange, 0.1); }
+    &--blue   { color: $color-accent; background: rgba($color-accent, 0.1); }
+  }
+
+  &__num {
+    font-family: $lp-font-display;
+    font-size: 16px;
+    font-weight: 700;
+    color: $color-text;
+    line-height: 1;
+  }
+
+  &__num-tot {
+    font-family: $lp-font-ui;
+    font-size: 11px;
+    color: $color-text-faint;
+    font-weight: 600;
+    margin-left: 1px;
+  }
+
+  &__lbl {
+    font-family: $lp-font-ui;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $color-text-faint;
+    margin-top: 1px;
+  }
+
+  &__lang {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-left: 16px;
+    border-left: 1.5px dashed $color-border-alt;
+  }
+
+  @media (max-width: 820px) {
+    grid-template-columns: 1fr;
+
+    &__main {
+      padding-right: 0;
+      border-right: none;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed $color-border-alt;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &__lang {
+      padding-left: 0;
+      border-left: none;
+      padding-top: 12px;
+      border-top: 1.5px dashed $color-border-alt;
+    }
+  }
+}
+
+// ------------------------------------------------------------------------------
+// Filters (search + status chips)
+// ------------------------------------------------------------------------------
+.lp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+
+  &__search {
+    position: relative;
+    flex: 0 1 260px;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+  }
+
+  &__search-icon {
+    position: absolute;
+    left: 12px;
+    color: $color-text-faint;
+    pointer-events: none;
+  }
+
+  &__search-input {
+    width: 100%;
+    padding: 9px 32px 9px 34px;
+    border: 1.5px solid $color-border;
+    border-radius: 100px;
+    background: $color-surface;
+    font-family: $lp-font-ui;
+    font-size: 13px;
+    color: $color-text;
+    outline: none;
+    transition: border-color $transition, box-shadow $transition;
+
+    &::placeholder { color: $color-text-faint; }
+
+    &:focus {
+      border-color: $color-accent;
+      box-shadow: 0 0 0 3px rgba($color-accent, 0.1);
+    }
+  }
+
+  &__search-clear {
+    position: absolute;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: $color-border-alt;
+    color: $color-text-muted;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
+    transition: background $transition;
+
+    &:hover { background: $color-border; color: $color-text-sec; }
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+.lp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 100px;
+  font-family: $lp-font-ui;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  background: $color-surface;
+  border: 1.5px solid $color-border;
+  color: $color-text-sec;
+  transition: all $transition;
+
+  &:hover {
+    border-color: rgba($color-accent, 0.4);
+    color: $color-accent;
+  }
+
+  &__count {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 100px;
+    background: $color-border-alt;
+    color: $color-text-muted;
+    line-height: 1.3;
+  }
+
+  // Active states — colored per status
+  &--active {
+    color: $color-surface;
+    background: $color-accent;
+    border-color: $color-accent;
+
+    .lp-chip__count {
+      background: rgba(white, 0.22);
+      color: $color-surface;
+    }
+  }
+
+  &--available.lp-chip--active   { background: $color-accent; border-color: $color-accent; }
+  &--in_progress.lp-chip--active { background: $lp-orange;    border-color: $lp-orange; }
+  &--completed.lp-chip--active   { background: $lp-green;     border-color: $lp-green; }
+  &--locked.lp-chip--active      { background: $lp-grey;      border-color: $lp-grey; }
+}
+
+// ------------------------------------------------------------------------------
+// React Flow wrapper + theme overrides
+// ------------------------------------------------------------------------------
+.lp-flow-wrapper {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: $color-surface;
+  border: 1.5px solid $color-border;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba($color-shadow, 0.05);
+  position: relative;
+
+  // React Flow root
+  .react-flow {
+    background: $color-surface;
+  }
+
+  .react-flow__background {
+    background: $color-surface;
+  }
+
+  // Strip default node frame so our .lp-node styling shines through
+  .react-flow__node {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 14px;
+    font-size: inherit;
+    text-align: left;
+    color: inherit;
+    box-shadow: none;
+    width: auto;
+
+    // Hide the focus outline React Flow draws on selection
+    &.selected, &:focus, &.selected:focus, &:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+
+  // Hide default handles entirely — our custom handles are invisible already
+  .react-flow__handle {
+    background: transparent !important;
+    border: 0 !important;
+    width: 1px !important;
+    height: 1px !important;
+    min-width: 0;
+    min-height: 0;
+    pointer-events: none;
+  }
+
+  // Smoother edge transitions (status / animation changes)
+  .react-flow__edge-path {
+    transition: stroke 0.3s ease, opacity 0.3s ease, stroke-width 0.3s ease;
+  }
+}
+
+// Controls (zoom in/out, fit view)
+.lp-flow-controls.react-flow__controls {
+  box-shadow: 0 4px 14px rgba($color-shadow, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid $color-border;
+  background: $color-surface;
+
+  button {
+    background: $color-surface;
+    border: none;
+    border-bottom: 1.5px solid $color-border-alt;
+    width: 30px;
+    height: 30px;
+    color: $color-text-sec;
+    transition: background $transition, color $transition;
+
+    &:last-child { border-bottom: none; }
+    &:hover { background: rgba($color-accent, 0.08); color: $color-accent; }
+
+    svg, path { fill: currentColor; }
+  }
+}
+
+// MiniMap
+.lp-flow-minimap.react-flow__minimap {
+  background: $color-bg;
+  border: 1.5px solid $color-border;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba($color-shadow, 0.06);
+  margin: 12px;
+}
+
+// Empty state inside the graph
+.lp-flow-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: $color-text-faint;
+  font-family: $lp-font-ui;
+  font-size: 13px;
+}
+
+// ------------------------------------------------------------------------------
+// Node state additions (highlight / dim)
+// These extend the existing .lp-node styles in _learning_plan.scss
+// ------------------------------------------------------------------------------
+.lp-node {
+  // Selection state inside React Flow needs a stable rendering
+  // (React Flow does not toggle .lp-node--selected; we already do it via data,
+  // but we leave this here for safety in case selection is ever added by RF.)
+  &--highlighted {
+    border-color: rgba($color-accent, 0.55) !important;
+    box-shadow: 0 0 0 2px rgba($color-accent, 0.1), 0 4px 18px rgba($color-shadow, 0.08);
+  }
+
+  &--dimmed {
+    opacity: 0.32;
+    filter: saturate(0.6);
+    transition: opacity $transition, filter $transition;
+
+    &:hover {
+      opacity: 0.65;
+      filter: none;
+    }
+  }
+}
+
+// ------------------------------------------------------------------------------
+// Workspace tweaks — wrapper now contains the React Flow viewport
+// ------------------------------------------------------------------------------
+.lp-workspace {
+  // no gap needed since panel is now fixed-position overlay
+  gap: 0;
+}

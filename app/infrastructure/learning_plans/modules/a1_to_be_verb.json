@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "a1_to_be_verb",
+  "language": null,
+  "level": "A1",
+  "title": "The Verb 'To Be'",
+  "subject": "Conjugating and using the verb 'to be' in the present tense",
+  "prerequisites": ["a1_personal_pronouns"],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language} and already knows the personal pronouns. The current module focuses on the verb 'to be' in {language} (e.g. 'ser/estar' in Spanish, '\u00eatre' in French, 'sein' in German, '\u0431\u044b\u0442\u044c' in Russian, etc.). The student should learn: (1) the full present-tense conjugation of 'to be' in {language} for all persons; (2) using 'to be' to describe identity ('I am John'), nationality ('She is French'), profession ('He is a teacher'), and basic states ('We are tired'); (3) any irregularities of this verb in {language}; (4) if {language} has more than one verb meaning 'to be' (like Spanish ser/estar), the basic distinction between them. Generate exercises that pair pronouns with the correct form of 'to be', plus short translation tasks at A1 level.",
+  "revision_prompt": "The student has already completed this module on the verb 'to be' in {language} and is revisiting it for revision. They know the present-tense forms of 'to be' for all persons. Generate varied revision exercises. Pay attention to any criteria the student struggled with (see progress summary). Include slightly more challenging contexts such as describing other people, places, or feelings.",
+  "criteria": [
+    {
+      "id": "to_be_conjugation",
+      "description": "Correctly conjugate the verb 'to be' in the present tense in {language} for all persons",
+      "weight": 1.0,
+      "min_correct_exercises": 6
+    },
+    {
+      "id": "to_be_identity",
+      "description": "Use 'to be' to state identity, nationality, or profession in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    },
+    {
+      "id": "to_be_in_sentences",
+      "description": "Construct simple sentences using 'to be' in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    },
+    {
+      "id": "to_be_distinctions",
+      "description": "Where {language} has multiple 'to be' verbs, distinguish their basic uses",
+      "weight": 0.6
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+﻿{
+  "schema_version": 1,
+  "id": "a1_numbers",
+  "language": null,
+  "level": "A1",
+  "title": "Numbers & Counting",
+  "subject": "Numbers 0-20, counting, and basic ordinal numbers",
+  "prerequisites": [],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language}. The current module focuses on numbers and counting in {language}. The student should learn: (1) cardinal numbers 0-10 in {language}; (2) numbers 11-20 in {language}; (3) ordinal numbers 1st-5th in {language}; (4) practical usage: telling someone your age, giving a simple count of objects. Generate exercises that are simple and engaging. Use a mix of number-recognition tasks (e.g. 'How do you say 7 in {language}?'), translation exercises, and short contextual sentences using numbers.",
+  "revision_prompt": "The student has already completed this module on numbers in {language} and is revisiting it for revision. They previously learned cardinal numbers 0-20 and basic ordinals in {language}. Generate varied revision exercises. Focus on any criteria the student found difficult (see progress summary). Include slightly more challenging tasks such as combining numbers with nouns (e.g. 'three books') or simple arithmetic phrased in {language}.",
+  "criteria": [
+    {
+      "id": "numbers_0_10",
+      "description": "Recognize and produce cardinal numbers 0-10 in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 11
+    },
+    {
+      "id": "numbers_11_20",
+      "description": "Recognize and produce cardinal numbers 11-20 in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 10
+    },
+    {
+      "id": "ordinals_1_5",
+      "description": "Use ordinal numbers 1st through 5th in {language}",
+      "weight": 0.8,
+      "min_correct_exercises": 5
+    },
+    {
+      "id": "numbers_in_context",
+      "description": "Use numbers in simple real-world sentences in {language} (age, counting objects)",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    }
+  ]
+}

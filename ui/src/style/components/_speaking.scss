@@ -1,0 +1,137 @@
+@use '../tokens' as *;
+
+.speaking-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.speaking-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: $color-text-muted;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  select {
+    padding: 11px 12px;
+    border: 1.5px solid $color-border;
+    border-radius: 12px;
+    background: $color-bg;
+    color: $color-text;
+    font: 600 13px "DM Sans", sans-serif;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+}
+
+.speaking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.speaking-primary,
+.speaking-secondary,
+.speaking-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font: 700 13px "DM Sans", sans-serif;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+
+.speaking-primary {
+  background: $color-accent;
+  color: white;
+}
+
+.speaking-secondary {
+  background: $color-bg;
+  color: $color-text;
+  border-color: $color-border;
+}
+
+.speaking-danger {
+  background: #fff0f0;
+  border-color: #ffd0d0;
+  color: #a33;
+}
+
+.speaking-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $color-text-muted;
+  font: 600 13px "DM Sans", sans-serif;
+}
+
+.speaking-error {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff0f0;
+  border: 1.5px solid #ffd0d0;
+  color: #a33;
+  font: 600 13px "DM Sans", sans-serif;
+}
+
+.speaking-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.speaking-message {
+  padding: 14px 16px;
+  border: 1.5px solid $color-border;
+  border-radius: 14px;
+  background: $color-surface;
+
+  span {
+    display: block;
+    margin-bottom: 4px;
+    color: $color-text-faint;
+    font: 700 10px "DM Sans", sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    color: $color-text;
+    font: 500 14px/1.5 "DM Sans", sans-serif;
+  }
+
+  &--assistant {
+    border-color: rgba($color-accent, 0.28);
+    background: rgba($color-accent, 0.05);
+  }
+
+  &--user {
+    margin-left: 32px;
+  }
+
+  &--system {
+    background: $color-bg;
+  }
+}

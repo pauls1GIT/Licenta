@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "a1_days_months",
+  "language": null,
+  "level": "A1",
+  "title": "Days of the Week & Months",
+  "subject": "Days of the week, months of the year, and basic dates",
+  "prerequisites": ["a1_numbers"],
+  "llm_context": "You are a friendly language tutor teaching an absolute beginner (A1 level) who wants to learn {language} and already knows numbers 0-20. The current module focuses on days, months, and dates in {language}. The student should learn: (1) the seven days of the week in {language}; (2) the twelve months of the year in {language}; (3) saying simple dates (e.g. 'the third of May', 'on Monday'); (4) common related expressions like 'today', 'tomorrow', 'yesterday', 'next week'. Note any capitalization or word-order conventions specific to {language} (e.g. German capitalizes day names, French does not). Generate exercises mixing recognition, translation, and short contextual sentences such as 'My birthday is on the fifth of March'.",
+  "revision_prompt": "The student has already completed this module on days, months, and dates in {language} and is revisiting it for revision. Generate varied revision exercises. Pay attention to any criteria the student struggled with (see progress summary). Include slightly more challenging tasks such as writing full dates, talking about appointments, or naming holidays.",
+  "criteria": [
+    {
+      "id": "days_of_week",
+      "description": "Recognize and produce all seven days of the week in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 7
+    },
+    {
+      "id": "months_of_year",
+      "description": "Recognize and produce all twelve months of the year in {language}",
+      "weight": 1.0,
+      "min_correct_exercises": 12
+    },
+    {
+      "id": "saying_dates",
+      "description": "Express a date in {language} using a number and a month",
+      "weight": 1.0,
+      "min_correct_exercises": 3
+    },
+    {
+      "id": "time_expressions",
+      "description": "Use common expressions for 'today', 'tomorrow', and 'yesterday' in {language}",
+      "weight": 0.8,
+      "min_correct_exercises": 3
+    }
+  ]
+}
