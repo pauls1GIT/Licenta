@@ -58,9 +58,7 @@ export default function BattleGame() {
 
   const timerPct = question ? (timeLeft / question.timeLimit) * 100 : 0;
   const timerDanger = timeLeft <= 5;
-  const isLastRound = roundResult
-    ? roundResult.index + 1 >= (question?.total ?? roundResult.index + 1)
-    : false;
+  const isLastRound = roundResult?.isLast ?? false;
 
   return (
     <div className="page">

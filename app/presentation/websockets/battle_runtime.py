@@ -144,6 +144,7 @@ class BattleRuntime:
         question = dict(room.questions[room.current_q_index])
         question.pop("answer", None)
         question["index"] = room.current_q_index
+        question["total"] = len(room.questions)
         room.q_start_time = time.monotonic()
 
         if room.q_timer_task and not room.q_timer_task.done():
@@ -156,8 +157,21 @@ class BattleRuntime:
         await msg.broadcast({"event": "question", "data": {"question": question, "time_limit": QUESTION_TIME_LIMIT}})
 
     async def _question_timer(self, room: GameRoom, index: int) -> None:
-        await asyncio.sleep(QUESTION_TIME_LIMIT)
-        if room.state == "IN_PROGRESS" and room.current_q_index == index and not room.round_advancing:
+        try:
+            await asyncio.sleep(QUESTION_TIME_LIMIT)
+        except asyncio.CancelledError:
+            return
+
+        if (
+                room.state == "IN_PROGRESS"
+                and room.current_q_index == index
+                and not room.round_advancing
+        ):
+            # The timer is now executing the round advancement itself.
+            # Clear the reference so _advance_round does not cancel this task.
+            if room.q_timer_task is asyncio.current_task():
+                room.q_timer_task = None
+
             await self._advance_round(room)
 
     async def _advance_round(self, room: GameRoom) -> None:
@@ -203,6 +217,7 @@ class BattleRuntime:
                 "correct_answer": correct_answer,
                 "results": per_player,
                 "scores": room.scores_by_username(),
+                "is_last": room.current_q_index + 1 >= len(room.questions),
             },
         })
 

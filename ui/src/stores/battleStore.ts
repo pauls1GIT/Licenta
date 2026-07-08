@@ -228,39 +228,82 @@ function _handleServerEvent(event: string, data: any, set: any, get: () => Battl
       set({ phase: "game", question: null, showingResult: false, roundResult: null });
       break;
 
-    case "question":
+    case "question": {
       _stopCountdown();
+
+      const q = data.question ?? {};
+      const timeLimit = Number(data.time_limit ?? 15);
+      const questionType = String(q.type ?? "TRANSLATE").toUpperCase();
+
       set({
         question: {
-          index: data.index,
-          total: data.total,
-          type: (data.type as string).toUpperCase() as "TRUE_FALSE" | "TRANSLATE",
-          prompt: data.prompt,
-          timeLimit: data.time_limit,
+          index: Number(q.index ?? 0),
+          total: Number(q.total ?? 0),
+          type:
+              questionType === "TRUE_FALSE"
+                  ? "TRUE_FALSE"
+                  : "TRANSLATE",
+          prompt: String(q.prompt ?? q.question ?? ""),
+          timeLimit,
         },
         hasAnswered: false,
         roundResult: null,
         showingResult: false,
       });
-      _startCountdown(data.time_limit, set);
+
+      _startCountdown(timeLimit, set);
       break;
+    }
 
     case "answer_ack":
       // Already set hasAnswered in sendAnswer; nothing extra needed
       break;
 
-    case "round_result":
+    case "round_result": {
       _stopCountdown();
+
+      const rawResults = (data.results ?? {}) as Record<string, any>;
+      const runningTotals = (data.scores ?? {}) as Record<string, number>;
+
+      const scores = Object.fromEntries(
+          Object.entries(rawResults).map(([username, result]) => [
+            username,
+            {
+              correct: Boolean(result.correct),
+              points_this_round: Number(result.points ?? 0),
+              total: Number(
+                  result.score ??
+                  runningTotals[username] ??
+                  0
+              ),
+              answer_given:
+                  result.answer === null || result.answer === undefined
+                      ? ""
+                      : String(result.answer),
+            },
+          ])
+      ) as Record<string, PlayerRoundScore>;
+
+      const totalQuestions = get().question?.total ?? 0;
+
       set({
         showingResult: true,
         roundResult: {
-          index: data.index,
-          correctAnswer: data.correct_answer,
-          scores: data.scores ?? {},
-          isLast: data.is_last ?? false,
+          index: Number(data.index ?? 0),
+          correctAnswer: String(data.correct_answer ?? ""),
+          scores,
+          isLast:
+              data.is_last ??
+              (
+                  totalQuestions > 0 &&
+                  Number(data.index ?? 0) + 1 >= totalQuestions
+              ),
         },
       });
+
       break;
+    }
+
 
     case "game_over":
       _stopCountdown();
